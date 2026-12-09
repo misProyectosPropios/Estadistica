@@ -161,7 +161,7 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    Es un modelo hipergeometrico, n=10, N=50, k=35
   ],
 )
 
@@ -175,7 +175,7 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    Tenemos que ver P(>=2), por lo que es lo mismo que 1 - P(<= 2) que es más facil de calcular
   ],
 )
 
@@ -193,7 +193,7 @@
 
     + Sería $0.9^8 0.1 comb(9, 1) 0.1$
 
-
+    + Llevamos una distribución geometrica
   ],
 )
 
