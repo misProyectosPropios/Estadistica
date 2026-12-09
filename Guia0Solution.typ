@@ -95,11 +95,17 @@
   [
     #teorema-conteo()
 
-    + La cantidad de pedidos distintos que puede hacer le tipo son: $comb(5 + 3 - 1, 5)$
+    #incisos(numbering: "(a)")[
+      + Como no importa el orden y se puede repetir el tipo ($n = 3$ tipos y $k = 5$ laminados), se trata de combinaciones con repetición. La cantidad de pedidos distintos que puede hacer el cliente es:
+        $ comb(3 + 5 - 1, 5) = comb(7, 5) = 21 $
 
-    La generalización es, como se observa en el teorema:
+      + La generalización para $k$ facturas y $n$ tipos disponibles es, como se observa en el teorema:
+        $ comb(n + k - 1, k) $
 
-    $comb(n + k - 1, k)$
+      + Si el cliente decide llevarse al menos un laminado de cada tipo, primero quedan fijos $3$ laminados (uno de cada tipo, de una única manera) y solo resta elegir libremente los $k' = 5 - 3 = 2$ laminados restantes entre los $n = 3$ tipos disponibles:
+        $ comb(3 + 2 - 1, 2) = comb(4, 2) = 6 $
+        (En general, para $n$ tipos y $k >= n$, restan elegirse $k' = k - n$ facturas, lo que da $comb(n + (k - n) - 1, k - n) = comb(k - 1, k - n) = comb(k - 1, n - 1)$ pedidos posibles.)
+    ]
   ],
 )
 
