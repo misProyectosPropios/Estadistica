@@ -1,4 +1,5 @@
 #import "template.typ": *
+#import "teoremas.typ": *
 
 #show: guia.with(
   numero: 0,
@@ -92,7 +93,13 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    #teorema-conteo()
+
+    + La cantidad de pedidos distintos que puede hacer le tipo son: $comb(5 + 3 - 1, 5)$
+
+    La generalización es, como se observa en el teorema:
+
+    $comb(n + k - 1, k)$
   ],
 )
 

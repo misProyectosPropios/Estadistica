@@ -3,11 +3,49 @@
 // =============================================================================
 // Uso en cualquier Guía:
 //   #import "teoremas.typ": *
+//   #teorema-conteo()
 //   #teorema-fda()
 //   #teorema-fda(fn: $F_Y$)
 // =============================================================================
 
 #import "template.typ": *
+
+// -----------------------------------------------------------------------------
+// Combinatoria y conteo
+// -----------------------------------------------------------------------------
+
+#let teorema-conteo(total: $n$, muestra: $k$) = teorema(
+  [Esquemas de muestreo y conteo — Casella & Berger, Tabla 1.2.1],
+)[
+  La cantidad de formas distintas de elegir $#muestra$ elementos a partir de un conjunto de $#total$ elementos disponibles es:
+  #v(0.3em)
+  #align(center)[
+    #table(
+      columns: 3,
+      align: (left + horizon, center + horizon, center + horizon),
+      inset: (x: 10pt, y: 8pt),
+      [], [*Con reposición*], [*Sin reposición* ($#muestra <= #total$)],
+      [*Con orden*],
+      [
+        $display(#total^#muestra)$ \
+        #text(size: 8.5pt, fill: color-texto-suave)[(variaciones con repetición)]
+      ],
+      [
+        $display(frac(#total !, (#total - #muestra)!))$ \
+        #text(size: 8.5pt, fill: color-texto-suave)[(variaciones; si $#muestra = #total$: $#total !$)]
+      ],
+      [*Sin orden*],
+      [
+        $display(comb(#total + #muestra - 1, #muestra) = comb(#total + #muestra - 1, #total - 1))$ \
+        #text(size: 8.5pt, fill: color-texto-suave)[(combinaciones con repetición)]
+      ],
+      [
+        $display(comb(#total, #muestra) = frac(#total !, #muestra ! thin (#total - #muestra)!))$ \
+        #text(size: 8.5pt, fill: color-texto-suave)[(combinaciones)]
+      ],
+    )
+  ]
+]
 
 // -----------------------------------------------------------------------------
 // Variables aleatorias y funciones de distribución
