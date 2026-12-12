@@ -1,4 +1,5 @@
 #import "template.typ": *
+#import "regresionLineal.typ": *
 
 #show: guia.with(
   numero: 6,
@@ -14,14 +15,97 @@
     #incisos(numbering: "a)")[
       + Muestre que $hat(beta) = sum_(i=1)^n c_i Y_i$ con $c_i = (x_i - overline(x)) / S_(x x)$, y que $sum c_i = 0$, $sum c_i x_i = 1$ y $sum c_i^2 = 1 / S_(x x)$. Deduzca que $hat(beta) tilde Normal(beta, sigma^2 / S_(x x))$.
       + Muestre que $Cov(overline(Y), hat(beta)) = 0$ y deduzca que
-        $ hat(alpha) tilde Normal(alpha, sigma^2 / (n S_(x x)) sum_(i=1)^n x_i^2), quad Cov(hat(alpha), hat(beta)) = -(sigma^2 overline(x)) / S_(x x). $
+        $
+          hat(alpha) tilde Normal(alpha, sigma^2 / (n S_(x x)) sum_(i=1)^n x_i^2), quad Cov(hat(alpha), hat(beta)) = -(sigma^2 overline(x)) / S_(x x).
+        $
         ¿Por qué la varianza de $hat(alpha)$ crece cuando $overline(x)$ se aleja de 0?
       + Muestre que el estimador de máxima verosimilitud de $sigma^2$ es $hat(sigma)^2 = 1 / n sum_(i=1)^n (Y_i - hat(alpha) - hat(beta) x_i)^2$. Usando que $RSS / sigma^2 tilde chi_(n-2)^2$, independiente de $(hat(alpha), hat(beta))$, calcule su sesgo, justifique el divisor $n - 2$ de $S^2 = RSS / (n - 2)$ y muestre que $(hat(beta) - beta) / (S / sqrt(S_(x x))) tilde t_(n-2)$.
       + Suponga que puede elegir dónde medir: los $n$ valores $x_i$ ($n$ par) tienen que estar en un intervalo $[A, B]$. ¿Dónde los ubicaría para que $Var(hat(beta))$ sea mínima? ¿Qué no podría detectar con ese diseño?
     ]
   ],
   [
-    // Escribir la solución aquí
+    #incisos(numbering: "a)")[
+      + Recordemos las definiciones $S_(x x) = sum_(i=1)^n (x_i - overline(x))^2$, $S_(x y) = sum_(i=1)^n (x_i - overline(x))(Y_i - overline(Y))$ y $c_i = frac(x_i - overline(x), S_(x x))$.
+
+        *1. Propiedades de los pesos $c_i$:*
+        - Suma de pesos igual a $0$:
+          $
+            sum_(i=1)^n c_i
+            = sum_(i=1)^n frac(x_i - overline(x), S_(x x))
+            = frac(1, S_(x x)) sum_(i=1)^n (x_i - overline(x))
+            = frac(1, S_(x x)) (sum_(i=1)^n x_i - sum_(i=1)^n overline(x))
+            = frac(1, S_(x x)) (n overline(x) - n overline(x))
+            = 0.
+          $
+        - Producto con $x_i$ igual a $1$ (restando $overline(x) sum_(i=1)^n (x_i - overline(x)) = 0$):
+          $
+            sum_(i=1)^n c_i x_i
+            = frac(1, S_(x x)) sum_(i=1)^n (x_i - overline(x)) x_i
+            = frac(1, S_(x x)) (sum_(i=1)^n (x_i - overline(x)) x_i - overline(x) underbrace(sum_(i=1)^n (x_i - overline(x)), = 0))
+            = frac(1, S_(x x)) sum_(i=1)^n (x_i - overline(x))^2
+            = frac(S_(x x), S_(x x)) = 1.
+          $
+        - Suma de cuadrados igual a $1 / S_(x x)$:
+          $
+            sum_(i=1)^n c_i^2
+            = sum_(i=1)^n (frac(x_i - overline(x), S_(x x)))^2
+            = frac(1, S_(x x)^2) sum_(i=1)^n (x_i - overline(x))^2
+            = frac(S_(x x), S_(x x)^2)
+            = frac(1, S_(x x)).
+          $
+
+        *2. Expresión lineal de $hat(beta)$:*
+        $
+          hat(beta) = frac(S_(x y), S_(x x))
+          = frac(1, S_(x x)) sum_(i=1)^n (x_i - overline(x)) (Y_i - overline(Y))
+          = frac(1, S_(x x)) (sum_(i=1)^n (x_i - overline(x)) Y_i - overline(Y) underbrace(sum_(i=1)^n (x_i - overline(x)), = 0))
+          = sum_(i=1)^n frac(x_i - overline(x), S_(x x)) Y_i
+          = sum_(i=1)^n c_i Y_i.
+        $
+
+        *3. Distribución de $hat(beta)$:*
+        Reemplazando el modelo $Y_i = alpha + beta x_i + epsilon_i$:
+        $
+          hat(beta) & = frac(1, S_(x x)) sum_(i=1)^n (x_i - overline(x)) (alpha + beta x_i + epsilon_i) \
+                    & = alpha underbrace(frac(1, S_(x x)) sum_(i=1)^n (x_i - overline(x)), sum c_i = 0)
+                      + beta underbrace(frac(1, S_(x x)) sum_(i=1)^n (x_i - overline(x)) x_i, sum c_i x_i = 1)
+                      + sum_(i=1)^n frac(x_i - overline(x), S_(x x)) epsilon_i \
+                    & = beta + sum_(i=1)^n c_i epsilon_i.
+        $
+        Como $epsilon_1, dots, epsilon_n iid Normal(0, sigma^2)$ y tanto $beta$ como los $c_i$ son constantes, $hat(beta)$ es una combinación lineal de normales independientes, por lo que tiene distribución Normal con:
+        $
+          Esp(hat(beta)) = beta + sum_(i=1)^n c_i underbrace(Esp(epsilon_i), = 0) = beta,
+          quad
+          Var(hat(beta)) = Var(sum_(i=1)^n c_i epsilon_i) = sum_(i=1)^n c_i^2 Var(epsilon_i) = sigma^2 sum_(i=1)^n c_i^2 = frac(sigma^2, S_(x x)).
+        $
+        Por lo tanto, $hat(beta) tilde Normal(beta, sigma^2 / S_(x x))$.
+
+
+      + *1. Covarianza entre $overline(Y)$ y $hat(beta)$:*
+        Partimos de la definición de covarianza:
+        $
+          Cov(overline(Y), hat(beta))
+          = Esp((overline(Y) - Esp(overline(Y))) (hat(beta) - Esp(hat(beta)))).
+        $
+        Usando $Y_i = alpha + beta x_i + epsilon_i$ y la linealidad de la esperanza:
+        $
+          overline(Y) = frac(1, n) sum_(i=1)^n Y_i = frac(1, n) sum_(i=1)^n (alpha + beta x_i + epsilon_i) = alpha + beta overline(x) + overline(epsilon),
+          quad
+          Esp(overline(Y)) = alpha + beta overline(x) + underbrace(Esp(overline(epsilon)), = 0) = alpha + beta overline(x),
+        $
+        por lo que $overline(Y) - Esp(overline(Y)) = overline(epsilon) = frac(1, n) sum_(i=1)^n epsilon_i$. Además, por el inciso anterior, $hat(beta) - Esp(hat(beta)) = sum_(j=1)^n c_j epsilon_j$. Reemplazando en la covarianza:
+        $
+          Cov(overline(Y), hat(beta)) & = Esp((frac(1, n) sum_(i=1)^n epsilon_i) (sum_(j=1)^n c_j epsilon_j)) \
+                                      & = frac(1, n) sum_(i=1)^n sum_(j=1)^n c_j Esp(epsilon_i epsilon_j).
+        $
+        Como $epsilon_1, dots, epsilon_n iid Normal(0, sigma^2)$, para $i != j$ se cumple $Esp(epsilon_i epsilon_j) = Esp(epsilon_i) Esp(epsilon_j) = 0$, mientras que para $i = j$ es $Esp(epsilon_i^2) = Var(epsilon_i) = sigma^2$. Así, solo sobreviven los términos con $i = j$:
+        $
+          Cov(overline(Y), hat(beta))
+          = frac(1, n) sum_(i=1)^n c_i sigma^2
+          = frac(sigma^2, n) underbrace(sum_(i=1)^n c_i, = 0)
+          = 0.
+        $
+    ]
   ],
 )
 
@@ -42,7 +126,20 @@
           left: none,
         ),
         inset: (x: 4pt, y: 3pt),
-        [$x$], [116.37], [82.77], [110.68], [97.50], [115.88], [80.19], [125.24], [116.15], [117.36], [93.31], [107.46], [122.30],
+        [$x$],
+        [116.37],
+        [82.77],
+        [110.68],
+        [97.50],
+        [115.88],
+        [80.19],
+        [125.24],
+        [116.15],
+        [117.36],
+        [93.31],
+        [107.46],
+        [122.30],
+
         [$y$], [5.6], [3.2], [4.5], [4.2], [5.2], [2.7], [4.8], [4.9], [4.7], [4.1], [4.4], [5.4],
       )
     ]
@@ -58,7 +155,113 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    #let datos-ej2 = (
+      (116.37, 5.6),
+      (82.77, 3.2),
+      (110.68, 4.5),
+      (97.50, 4.2),
+      (115.88, 5.2),
+      (80.19, 2.7),
+      (125.24, 4.8),
+      (116.15, 4.9),
+      (117.36, 4.7),
+      (93.31, 4.1),
+      (107.46, 4.4),
+      (122.30, 5.4),
+    )
+    #let mod = regresion-lineal(datos-ej2, alpha: 0.05)
+    #let f4(v) = str(calc.round(float(v), digits: 4))
+    #let f5(v) = str(calc.round(float(v), digits: 5))
+    #let ic100 = ic-media-en(mod, 100)
+    #let ic60 = ic-media-en(mod, 60)
+    #let f-crit = mod.t-critico * mod.t-critico
+
+    #mostrar-regresion(mod, decimales: 4)
+    #grafico-regresion(
+      mod,
+      mostrar-banda: true,
+      titulo: [Rendimiento de viñedos vs. cantidad de racimos],
+      etiqueta-x: [Racimos ($x$)],
+      etiqueta-y: [Rendimiento ($y$)],
+    )
+
+    #incisos(numbering: "a)")[
+      + Con $n = #mod.n$ observaciones, calculamos las medias y sumas de cuadrados/productos centrados:
+        $
+          overline(x) = #f4(mod.x-media), quad
+          overline(y) = #f4(mod.y-media), quad
+          S_(x x) = #f4(mod.s-xx), quad
+          S_(y y) = #f4(mod.s-yy), quad
+          S_(x y) = #f4(mod.s-xy).
+        $
+        Los estimadores de cuadrados mínimos resultan:
+        $
+          hat(beta) = frac(S_(x y), S_(x x)) = #f5(mod.beta-hat),
+          quad
+          hat(alpha) = overline(y) - hat(beta) overline(x) = #f4(mod.alpha-hat).
+        $
+        *Interpretación de $hat(beta)$:* por cada racimo adicional que se cuenta en julio, el rendimiento esperado de la cosecha aumenta en promedio en $#f4(mod.beta-hat)$ toneladas por acre (aproximadamente $0.514$ toneladas por acre cada $10$ racimos adicionales).
+
+      + Las sumas de cuadrados de la descomposición ANOVA son:
+        $
+          SST = S_(y y) = #f4(mod.sst), quad
+          SSR = sum_(i=1)^n (hat(y)_i - overline(y))^2 = #f4(mod.ssr), quad
+          RSS = sum_(i=1)^n (y_i - hat(y)_i)^2 = #f4(mod.rss).
+        $
+        Se verifica la identidad fundamental:
+        $
+          SSR + RSS = #f4(mod.ssr) + #f4(mod.rss) = #f4(mod.ssr + mod.rss) = SST.
+        $
+        El estimador insesgado de la varianza del error con $n - 2 = #mod.gl$ grados de libertad es:
+        $
+          S^2 = frac(RSS, n - 2) = frac(#f4(mod.rss), #str(mod.gl)) = #f5(mod.s2)
+          quad imp quad
+          S = #f4(mod.s) " ton/acre".
+        $
+
+      + Para contrastar $H_0 : beta = 0$ vs $H_1 : beta != 0$ con nivel $alpha = 0.05$ ($"gl" = n - 2 = #mod.gl$):
+        - *Test $t$:* con $SE(hat(beta)) = S / sqrt(S_(x x)) = #f5(mod.se-beta)$ y cuantil crítico $t_(10, 0.975) = #f4(mod.t-critico)$:
+          $
+            t_"obs" = frac(hat(beta), S / sqrt(S_(x x))) = #f4(mod.t-beta).
+          $
+          Como $abs(t_"obs") = #f4(mod.t-beta) > #f4(mod.t-critico)$ (con $p"-valor" = #f5(mod.p-valor-beta) << 0.05$), se *rechaza $H_0$*.
+        - *Test $F$:* bajo $H_0$, $F = SSR / S^2 tilde F_(1, 10)$, con valor crítico $F_(1, 10; 0.95) = t_(10, 0.975)^2 = #f4(f-crit)$:
+          $
+            F_"obs" = frac(SSR, S^2) = frac(#f4(mod.ssr), #f5(mod.s2)) = #f4(mod.f-stat).
+          $
+          Como $F_"obs" = #f4(mod.f-stat) > #f4(f-crit)$, también se *rechaza $H_0$*.
+        - *Equivalencia:* se verifica exactamente que $t_"obs"^2 = (#f4(mod.t-beta))^2 = #f4(mod.t-beta * mod.t-beta) = F_"obs"$. Además, si $T tilde t_(n-2)$ entonces $T^2 tilde F_(1, n-2)$, y la región de rechazo bilateral $abs(T) > t_(n-2, 1 - alpha / 2)$ es idéntica a $T^2 > t_(n-2, 1 - alpha / 2)^2 = F_(1, n-2; 1 - alpha)$, por lo que ambos tests rechazan exactamente en los mismos casos.
+
+      + El intervalo de confianza de nivel $0.95$ para $beta$ es:
+        $
+          hat(beta) plus.minus t_(10, 0.975) frac(S, sqrt(S_(x x)))
+          = #f5(mod.beta-hat) plus.minus #f4(mod.t-critico) dot #f5(mod.se-beta)
+          = [#f4(mod.ic-beta.at(0)), #f4(mod.ic-beta.at(1))].
+        $
+        *Coherencia:* sí, es totalmente coherente con el inciso anterior. Por la dualidad entre intervalos de confianza y tests bilaterales del mismo nivel ($alpha = 0.05$), como $0 in.not [#f4(mod.ic-beta.at(0)), #f4(mod.ic-beta.at(1))]$, el test bilateral rechaza $H_0 : beta = 0$.
+
+      + Calculando el coeficiente de determinación de ambas maneras:
+        $
+          R^2 = frac(SSR, SST) = frac(#f4(mod.ssr), #f4(mod.sst)) = #f4(mod.r2),
+        $
+        y a partir del coeficiente de correlación muestral $r = S_(x y) / sqrt(S_(x x) S_(y y)) = #f4(mod.r)$:
+        $
+          r^2 = (#f4(mod.r))^2 = #f4(mod.r * mod.r).
+        $
+        Ambos valores coinciden exactamente: el modelo lineal explica aproximadamente el $83.4%$ de la variabilidad observada en el rendimiento.
+
+      + Usando $hat(y)(x_0) plus.minus t_(10, 0.975) S sqrt(1 / n + (x_0 - overline(x))^2 / S_(x x))$ para $Esp(Y given x = x_0)$ con nivel $0.95$:
+        - Para $x_0 = 100$: $hat(y)(100) = #f4(ic100.y-hat)$ y $SE = #f4(ic100.se)$, resultando:
+          $
+            IC_(0.95)(Esp(Y given x = 100)) = [#f4(ic100.inf), #f4(ic100.sup)] quad ("amplitud" = #f4(ic100.sup - ic100.inf)).
+          $
+        - Para $x_0 = 60$: $hat(y)(60) = #f4(ic60.y-hat)$ y $SE = #f4(ic60.se)$, resultando:
+          $
+            IC_(0.95)(Esp(Y given x = 60)) = [#f4(ic60.inf), #f4(ic60.sup)] quad ("amplitud" = #f4(ic60.sup - ic60.inf)).
+          $
+        - *¿Por qué el segundo es más ancho?* Porque el error estándar crece con la distancia $(x_0 - overline(x))^2$: $x = 100$ está muy cerca de $overline(x) = #f4(mod.x-media)$, mientras que $x = 60$ está mucho más alejado, lo que amplifica el efecto de la incertidumbre en la pendiente estimada $hat(beta)$.
+        - *Problema adicional en $x = 60$:* es una *extrapolación* fuera del rango observado ($x in [80.19, 125.24]$). No hay evidencia empírica de que la relación siga siendo lineal (ni homocedástica) para valores tan bajos de racimos; de hecho, la ordenada al origen estimada es negativa ($hat(alpha) = #f4(mod.alpha-hat)$), lo cual carece de sentido físico para un rendimiento.
+    ]
   ],
 )
 

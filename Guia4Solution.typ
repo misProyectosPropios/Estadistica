@@ -56,6 +56,31 @@
     // Escribir la solución aquí
 
     Metodo de los momentos es igualar los momentos a la media muestral y tratar de despejar todos los valores posibles.
+
+    $Bin(1, theta) = comb(1, x) theta^x (1 - p)^(1 - x)$
+
+    Ahora, a esto lo que tengo que hacer es:
+
+    $frac(1, n) sum_(n)^(i=1) x_i = theta$
+
+    Ahora, lo que queriamos hacer es despejar theta, pero como ya lo tneeos, no hace falta nada más.
+
+
+
+    $Poi(theta) = frac(e^(- lambda) lambda^x, x!)$
+
+    Y para el metodo de los momentos:
+
+    Sería: $overline(x) = lambda$
+
+
+    Para el de Exponencial
+
+    $exp = lambda e^(lambda x)$
+
+    $overline(x) = frac(1, lambda) \
+    = frac(1, overline(x)) = lambda$
+
   ],
 )
 
@@ -66,6 +91,14 @@
     Asumiendo un modelo $Poi(theta)$, calcule la estimación puntual de $theta$ usando el estimador basado en el primer momento hallado en el ejercicio 2.
   ],
   [
+
+    Estimariamos que:
+
+    #let datos = (2, 0, 1, 3, 1, 0, 2, 1, 4, 1)
+
+    La suma es: #datos.sum(), su
+
+    Como es la de poisson, entonces, su lambda suponemos que será: $datos.sum() / datos.len()$
     // Escribir la solución aquí
   ],
 )
@@ -82,7 +115,20 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    El estimador de maxima verosimilitud está definido como:
+
+    $argmax L(theta;x_1, dots, x_n) =$ y L se define $L (theta;x_1, dots, x_n) = product_(i = 1)^n f(x_i, theta)$
+
+
+    Lo que querriamos hacer, lo más probablemnte sea obtener la log verosimilitud
+
+    $product_(i = 1)^n frac(x, theta) e^(-frac(x^2, 2 theta))$
+
+    el log es:
+
+    $sum_(i = 1)^n log(frac(x, theta) e^(-frac(x^2, 2 theta))) \
+    = sum_(i = 1)^n log(X_i) - n log(theta)$
+
   ],
 )
 

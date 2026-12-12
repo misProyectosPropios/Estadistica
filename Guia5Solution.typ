@@ -7,17 +7,25 @@
 
 == Tests para un parámetro
 
-#ejercicio([
-  Para verificar un generador de números pseudoaleatorios que debería producir valores con distribución $Unif(0, 1)$, se generan $n = 100$ valores y se obtiene $overline(x) = 0.558$.
-  #incisos(numbering: "a)")[
-    + Plantee las hipótesis para decidir si la media del generador difiere de la teórica. Construya un estadístico cuya distribución bajo $H_0$ sea conocida y deduzca la zona de rechazo de nivel $alpha$.
-    + Decida con $alpha = 0.05$ y calcule el p-valor.
-    + Construya los intervalos de confianza de nivel $0.95$ y $0.99$ para la media. ¿Qué relación encuentra con la decisión del test a los niveles $0.05$ y $0.01$?
-    + ¿Cambia la conclusión si la sospecha previa era que el generador produce valores sesgados hacia arriba?
-  ]
-], [
-  // Escribir la solución aquí
-])
+#ejercicio(
+  [
+    Para verificar un generador de números pseudoaleatorios que debería producir valores con distribución $Unif(0, 1)$, se generan $n = 100$ valores y se obtiene $overline(x) = 0.558$.
+    #incisos(numbering: "a)")[
+      + Plantee las hipótesis para decidir si la media del generador difiere de la teórica. Construya un estadístico cuya distribución bajo $H_0$ sea conocida y deduzca la zona de rechazo de nivel $alpha$.
+      + Decida con $alpha = 0.05$ y calcule el p-valor.
+      + Construya los intervalos de confianza de nivel $0.95$ y $0.99$ para la media. ¿Qué relación encuentra con la decisión del test a los niveles $0.05$ y $0.01$?
+      + ¿Cambia la conclusión si la sospecha previa era que el generador produce valores sesgados hacia arriba?
+    ]
+  ],
+  [
+    // Escribir la solución aquí
+    La hipotesis para verificarlo es: H_0 : mu = 0.5 y H_1 : mu != 0.5
+
+    El estadistico que construirira sería:
+
+    $ sqrt(n) frac(hat(mu) - mu_0, sigma_0) $
+  ],
+)
 
 #ejercicio(
   titulo: [[MEFE 2025 (guía 9, 14)]],
@@ -50,35 +58,38 @@
 
 == Comparación de dos poblaciones
 
-#ejercicio([
-  Se quiere saber si una nueva implementación $B$ de un algoritmo es más rápida que la implementación actual $A$. Para eso se corren ambas sobre las mismas 10 instancias de prueba, de tamaños muy distintos, y se registran los tiempos de ejecución en milisegundos:
+#ejercicio(
+  [
+    Se quiere saber si una nueva implementación $B$ de un algoritmo es más rápida que la implementación actual $A$. Para eso se corren ambas sobre las mismas 10 instancias de prueba, de tamaños muy distintos, y se registran los tiempos de ejecución en milisegundos:
 
-  #align(center)[
-    #set text(size: 9pt)
-    #table(
-      columns: 11,
-      align: (left, ..(center,) * 10),
-      stroke: (x, y) => (
-        right: if x == 0 { 0.6pt + luma(80) } else { none },
-        bottom: if y == 0 { 0.6pt + luma(80) } else { none },
-        top: none,
-        left: none,
-      ),
-      inset: (x: 5pt, y: 3.5pt),
-      [Instancia], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10],
-      [$A$], [142], [388], [95], [610], [254], [823], [177], [469], [301], [736],
-      [$B$], [134], [371], [92], [581], [245], [779], [170], [452], [284], [701],
-    )
-  ]
+    #align(center)[
+      #set text(size: 9pt)
+      #table(
+        columns: 11,
+        align: (left, ..(center,) * 10),
+        stroke: (x, y) => (
+          right: if x == 0 { 0.6pt + luma(80) } else { none },
+          bottom: if y == 0 { 0.6pt + luma(80) } else { none },
+          top: none,
+          left: none,
+        ),
+        inset: (x: 5pt, y: 3.5pt),
+        [Instancia], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10],
+        [$A$], [142], [388], [95], [610], [254], [823], [177], [469], [301], [736],
+        [$B$], [134], [371], [92], [581], [245], [779], [170], [452], [284], [701],
+      )
+    ]
 
-  #incisos(numbering: "a)")[
-    + Calcule las diferencias $D_i = A_i - B_i$ y, suponiendo que tienen distribución normal, decida con nivel de significación $0.05$ si hay evidencia de que $B$ es más rápida. Acote el p-valor.
-    + Un colega no advierte que las mediciones se hicieron sobre las mismas instancias y aplica un test $t$ para dos muestras independientes (con varianzas iguales). Repita el análisis de esa forma. ¿Por qué las conclusiones son tan distintas? ¿Cuál de los dos análisis corresponde?
-    + Si cada implementación se hubiera corrido sobre un conjunto distinto de 10 instancias elegidas al azar, ¿qué test correspondería? ¿Qué esperaría de su capacidad para detectar la mejora?
-  ]
-], [
-  // Escribir la solución aquí
-])
+    #incisos(numbering: "a)")[
+      + Calcule las diferencias $D_i = A_i - B_i$ y, suponiendo que tienen distribución normal, decida con nivel de significación $0.05$ si hay evidencia de que $B$ es más rápida. Acote el p-valor.
+      + Un colega no advierte que las mediciones se hicieron sobre las mismas instancias y aplica un test $t$ para dos muestras independientes (con varianzas iguales). Repita el análisis de esa forma. ¿Por qué las conclusiones son tan distintas? ¿Cuál de los dos análisis corresponde?
+      + Si cada implementación se hubiera corrido sobre un conjunto distinto de 10 instancias elegidas al azar, ¿qué test correspondería? ¿Qué esperaría de su capacidad para detectar la mejora?
+    ]
+  ],
+  [
+    // Escribir la solución aquí
+  ],
+)
 
 #ejercicio(
   titulo: [[Behavioral Insights (A/B test: efecto de correos más cortos)]],
@@ -131,20 +142,23 @@
   ],
 )
 
-#ejercicio([
-  Para cada una de las siguientes situaciones indique qué test usaría, cómo quedan planteadas $H_0$ y $H_1$ (en particular, si el test es unilateral o bilateral) y qué supuestos está asumiendo. Si el planteo tiene algún problema, señálelo. No hace falta hacer las cuentas.
-  #incisos(numbering: "a)")[
-    + Se implementó una nueva función de hash y se quiere verificar que el tiempo medio de inserción esté por debajo de 50 ns. Se realizan 8 corridas independientes y no se dispone de información previa sobre la variabilidad.
-    + Un proveedor afirma que la tasa de fallas de su API es del 1%. Un cliente sospecha que es mayor y registra 5000 llamadas.
-    + Se mide el consumo pico de memoria de 25 aplicaciones antes y después de activar un recolector de basura nuevo, y se quiere saber si el consumo bajó.
-    + Dos versiones de una aplicación se prueban con dos grupos distintos de usuarios, 6 por grupo, y se comparan los tiempos de sesión. El test no rechaza y el equipo concluye que las dos versiones son equivalentes.
-    + Un laboratorio compró una balanza nueva. El fabricante afirma que el desvío estándar de sus mediciones no supera los 0.5 mg, pero se sospecha que es mayor. Se pesa 25 veces una misma masa patrón.
-    + En un A/B test se comparan dos versiones de la página de pago de una tienda, con 4000 visitantes por versión. Al ver que la versión $B$ convirtió mejor, el equipo plantea $H_1 : p_B > p_A$, "porque ya sabemos que $B$ es mejor".
-    + En ese mismo A/B test el equipo midió además 15 métricas secundarias. Una de ellas dio un p-valor de $0.03$ y la reportan como hallazgo del experimento.
-  ]
-], [
-  // Escribir la solución aquí
-])
+#ejercicio(
+  [
+    Para cada una de las siguientes situaciones indique qué test usaría, cómo quedan planteadas $H_0$ y $H_1$ (en particular, si el test es unilateral o bilateral) y qué supuestos está asumiendo. Si el planteo tiene algún problema, señálelo. No hace falta hacer las cuentas.
+    #incisos(numbering: "a)")[
+      + Se implementó una nueva función de hash y se quiere verificar que el tiempo medio de inserción esté por debajo de 50 ns. Se realizan 8 corridas independientes y no se dispone de información previa sobre la variabilidad.
+      + Un proveedor afirma que la tasa de fallas de su API es del 1%. Un cliente sospecha que es mayor y registra 5000 llamadas.
+      + Se mide el consumo pico de memoria de 25 aplicaciones antes y después de activar un recolector de basura nuevo, y se quiere saber si el consumo bajó.
+      + Dos versiones de una aplicación se prueban con dos grupos distintos de usuarios, 6 por grupo, y se comparan los tiempos de sesión. El test no rechaza y el equipo concluye que las dos versiones son equivalentes.
+      + Un laboratorio compró una balanza nueva. El fabricante afirma que el desvío estándar de sus mediciones no supera los 0.5 mg, pero se sospecha que es mayor. Se pesa 25 veces una misma masa patrón.
+      + En un A/B test se comparan dos versiones de la página de pago de una tienda, con 4000 visitantes por versión. Al ver que la versión $B$ convirtió mejor, el equipo plantea $H_1 : p_B > p_A$, "porque ya sabemos que $B$ es mejor".
+      + En ese mismo A/B test el equipo midió además 15 métricas secundarias. Una de ellas dio un p-valor de $0.03$ y la reportan como hallazgo del experimento.
+    ]
+  ],
+  [
+    // Escribir la solución aquí
+  ],
+)
 
 = Ejercicios con implementación computacional
 
@@ -176,7 +190,12 @@
         place(top + left, dx: x1, dy: y, line(length: x2 - x1, stroke: 0.9pt + black))
         place(top + left, dx: t1, dy: y, line(length: t2 - t1, stroke: 2.8pt + black))
         if left-arrow {
-          place(top + left, dx: x1 - 1.5pt, dy: y - 2.6pt, polygon(fill: black, (0pt, 2.6pt), (4.5pt, 0pt), (4.5pt, 5.2pt)))
+          place(top + left, dx: x1 - 1.5pt, dy: y - 2.6pt, polygon(
+            fill: black,
+            (0pt, 2.6pt),
+            (4.5pt, 0pt),
+            (4.5pt, 5.2pt),
+          ))
         }
       }
       box(width: w, {
@@ -204,9 +223,17 @@
           place(top + left, dx: x-pos, rect(width: w - x-pos, height: h-plot, fill: rgb("#f3e6a8"), stroke: none))
 
           // Líneas de referencia: bordes triviales (punteados) y cero (sólido)
-          place(top + left, dx: x-neg, line(end: (0pt, h-plot), stroke: (paint: luma(110), thickness: 0.7pt, dash: "dashed")))
+          place(top + left, dx: x-neg, line(end: (0pt, h-plot), stroke: (
+            paint: luma(110),
+            thickness: 0.7pt,
+            dash: "dashed",
+          )))
           place(top + left, dx: x-zero, line(end: (0pt, h-plot), stroke: 0.7pt + luma(120)))
-          place(top + left, dx: x-pos, line(end: (0pt, h-plot), stroke: (paint: luma(110), thickness: 0.7pt, dash: "dashed")))
+          place(top + left, dx: x-pos, line(end: (0pt, h-plot), stroke: (
+            paint: luma(110),
+            thickness: 0.7pt,
+            dash: "dashed",
+          )))
 
           // 1-2: significativo y grande
           ci(0.55cm, 0.70 * w, 0.90 * w, 0.73 * w, 0.87 * w)
@@ -229,7 +256,13 @@
             fill: white,
             inset: (x: 4pt, y: 2.5pt),
             radius: 1pt,
-            grid(columns: 1, align: center, row-gutter: 2pt, text(size: 7pt, l1), text(size: 7pt, l2)),
+            grid(
+              columns: 1,
+              align: center,
+              row-gutter: 2pt,
+              text(size: 7pt, l1),
+              text(size: 7pt, l2),
+            ),
           )
           place(top + left, dx: 0.27 * w, dy: 0.42cm, lbl([significativo], [y grande]))
           place(top + left, dx: 0.17 * w, dy: 1.42cm, lbl([significativo], [y no grande]))
