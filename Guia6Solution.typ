@@ -291,7 +291,129 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    #let ans-i = (
+      (10, 8.04), (8, 6.95), (13, 7.58), (9, 8.81), (11, 8.33),
+      (14, 9.96), (6, 7.24), (4, 4.26), (12, 10.84), (7, 4.82), (5, 5.68),
+    )
+    #let ans-ii = (
+      (10, 9.14), (8, 8.14), (13, 8.74), (9, 8.77), (11, 9.26),
+      (14, 8.10), (6, 6.13), (4, 3.10), (12, 9.13), (7, 7.26), (5, 4.74),
+    )
+    #let ans-iii = (
+      (10, 7.46), (8, 6.77), (13, 12.74), (9, 7.11), (11, 7.81),
+      (14, 8.84), (6, 6.08), (4, 5.39), (12, 8.15), (7, 6.42), (5, 5.73),
+    )
+    #let ans-iv = (
+      (8, 6.58), (8, 5.76), (8, 7.71), (8, 8.84), (8, 8.47),
+      (8, 7.04), (8, 5.25), (19, 12.50), (8, 5.56), (8, 7.91), (8, 6.89),
+    )
+
+    #let mod-i = regresion-lineal(ans-i, alpha: 0.05)
+    #let mod-ii = regresion-lineal(ans-ii, alpha: 0.05)
+    #let mod-iii = regresion-lineal(ans-iii, alpha: 0.05)
+    #let mod-iv = regresion-lineal(ans-iv, alpha: 0.05)
+
+    #let sw-i = shapiro-wilk(mod-i.residuos, alpha: 0.05)
+    #let sw-ii = shapiro-wilk(mod-ii.residuos, alpha: 0.05)
+    #let sw-iii = shapiro-wilk(mod-iii.residuos, alpha: 0.05)
+    #let sw-iv = shapiro-wilk(mod-iv.residuos, alpha: 0.05)
+
+    #let datasets = (
+      (nombre: "I", mod: mod-i, sw: sw-i),
+      (nombre: "II", mod: mod-ii, sw: sw-ii),
+      (nombre: "III", mod: mod-iii, sw: sw-iii),
+      (nombre: "IV", mod: mod-iv, sw: sw-iv),
+    )
+    #let f4(v) = str(calc.round(float(v), digits: 4))
+    #let f3(v) = str(calc.round(float(v), digits: 3))
+
+    #incisos(numbering: "a)")[
+      + Regresión lineal ($n = 11$, $"gl" = 9$, $t_(9, 0.975) = #f4(mod-i.t-critico)$ para IC de nivel $95%$).
+        #incisos(numbering: "I)")[
+          + *Rectas ajustadas por mínimos cuadrados ordinarios:*
+            - *Dataset I:* $hat(y) = #f4(mod-i.alpha-hat) + #f4(mod-i.beta-hat) x$
+            - *Dataset II:* $hat(y) = #f4(mod-ii.alpha-hat) + #f4(mod-ii.beta-hat) x$
+            - *Dataset III:* $hat(y) = #f4(mod-iii.alpha-hat) + #f4(mod-iii.beta-hat) x$
+            - *Dataset IV:* $hat(y) = #f4(mod-iv.alpha-hat) + #f4(mod-iv.beta-hat) x$
+
+          + *Estimadores, intervalos de confianza ($95%$) y $R^2$:*
+            #v(0.3em)
+            #align(center)[
+              #set text(size: 8.6pt)
+              #table(
+                columns: (auto, auto, auto, auto, auto, auto, auto),
+                align: (center, right, center, right, center, right, right),
+                inset: (x: 5pt, y: 5pt),
+                stroke: 0.5pt + color-borde-ej,
+                fill: (_, y) => if y == 0 { color-fondo-ej },
+                [*Dataset*], [*$hat(alpha)_0$*], [*$"IC"_(0.95)(alpha_0)$*], [*$hat(alpha)_1$*], [*$"IC"_(0.95)(alpha_1)$*], [*$S^2$ ($S$)*], [*$R^2$*],
+                ..datasets.map(d => (
+                  [*#d.nombre*],
+                  [$#f4(d.mod.alpha-hat)$],
+                  [$[#f3(d.mod.ic-alpha.at(0)), #f3(d.mod.ic-alpha.at(1))]$],
+                  [$#f4(d.mod.beta-hat)$],
+                  [$[#f3(d.mod.ic-beta.at(0)), #f3(d.mod.ic-beta.at(1))]$],
+                  [$#f3(d.mod.s2)$ ($#f3(d.mod.s)$)],
+                  [$#f4(d.mod.r2)$],
+                )).flatten(),
+              )
+            ]
+
+          + *Gráficos de dispersión, recta ajustada y banda de confianza ($95%$):*
+            #v(0.3em)
+            #grid(
+              columns: (1fr, 1fr),
+              column-gutter: 0.3cm,
+              row-gutter: 0.4cm,
+              ..datasets.map(d => grafico-regresion(
+                d.mod,
+                mostrar-banda: true,
+                titulo: [Dataset #d.nombre],
+                x-min: 3,
+                x-max: 20,
+                y-min: 2,
+                y-max: 16,
+                ancho: 5.8cm,
+                alto: 3.8cm,
+                decimales-etiqueta: 2,
+              )),
+            )
+
+          + *Gráficos de residuos ($e_i$ vs $hat(y)_i$) y test de normalidad de Shapiro–Wilk:*
+            #v(0.3em)
+            #grid(
+              columns: (1fr, 1fr),
+              column-gutter: 0.3cm,
+              row-gutter: 0.4cm,
+              ..datasets.map(d => grafico-residuos(
+                d.mod,
+                titulo: [Residuos — Dataset #d.nombre],
+                ancho: 5.8cm,
+                alto: 3.6cm,
+              )),
+            )
+            #v(0.4em)
+            #align(center)[
+              #set text(size: 9pt)
+              #table(
+                columns: (auto, auto, auto, auto),
+                align: (center, right, right, left),
+                inset: (x: 8pt, y: 5pt),
+                stroke: 0.5pt + color-borde-ej,
+                fill: (_, y) => if y == 0 { color-fondo-ej },
+                [*Dataset*], [*Estadístico $W$*], [*$p$-valor*], [*Decisión ($alpha = 0.05$)*],
+                ..datasets.map(d => (
+                  [*#d.nombre*],
+                  [$#f4(d.sw.w)$],
+                  [$#f4(d.sw.p-valor)$],
+                  if d.sw.rechaza [Rechaza normalidad] else [No rechaza normalidad],
+                )).flatten(),
+              )
+            ]
+        ]
+
+      + // Análisis pendiente
+    ]
   ],
 )
 

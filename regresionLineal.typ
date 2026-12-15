@@ -291,6 +291,85 @@
   )
 }
 
+// Test de normalidad de Shapiro-Wilk (algoritmo AS R94 de Royston, 1995; válido para 3 <= n <= 2000)
+#let shapiro-wilk(valores, alpha: 0.05) = {
+  let xs = valores.map(v => float(v)).sorted()
+  let n = xs.len()
+  assert(n >= 3 and n <= 2000, message: "shapiro-wilk: se requieren entre 3 y 2000 observaciones.")
+  let alfa = float(alpha)
+  let xm = media(xs)
+  let ss = xs.fold(0.0, (acc, v) => acc + calc.pow(v - xm, 2))
+  assert(ss > 0.0, message: "shapiro-wilk: todos los valores son idénticos (varianza nula).")
+
+  if n == 3 {
+    let a3 = 1.0 / calc.sqrt(2.0)
+    let num = a3 * (xs.at(2) - xs.at(0))
+    let w = (num * num) / ss
+    let p = (6.0 / calc.pi) * (calc.asin(calc.sqrt(calc.min(1.0, w))).rad() - calc.asin(calc.sqrt(0.75)).rad())
+    return (w: w, p-valor: calc.max(0.0, calc.min(1.0, p)), rechaza: p <= alfa, alpha: alfa, n: n)
+  }
+
+  let nf = float(n)
+  let ms = range(1, n + 1).map(i => normal-cuantil((float(i) - 0.375) / (nf + 0.25)))
+  let m-sum = ms.fold(0.0, (acc, v) => acc + v * v)
+  let sqrt-m = calc.sqrt(m-sum)
+  let u = 1.0 / calc.sqrt(nf)
+  let u2 = u * u
+  let u3 = u2 * u
+  let u4 = u2 * u2
+  let u5 = u4 * u
+
+  let an = -2.706056 * u5 + 4.434685 * u4 - 2.071190 * u3 - 0.147981 * u2 + 0.221157 * u + ms.at(n - 1) / sqrt-m
+  let coefs = (0.0,) * n
+  coefs.at(n - 1) = an
+  coefs.at(0) = -an
+
+  if n >= 6 {
+    let an1 = -3.582633 * u5 + 5.682633 * u4 - 1.752461 * u3 - 0.293762 * u2 + 0.042981 * u + ms.at(n - 2) / sqrt-m
+    coefs.at(n - 2) = an1
+    coefs.at(1) = -an1
+    let phi = (m-sum - 2.0 * ms.at(n - 1) * ms.at(n - 1) - 2.0 * ms.at(n - 2) * ms.at(n - 2)) / (1.0 - 2.0 * an * an - 2.0 * an1 * an1)
+    let sqrt-phi = calc.sqrt(phi)
+    for i in range(2, n - 2) {
+      coefs.at(i) = ms.at(i) / sqrt-phi
+    }
+  } else {
+    let phi = (m-sum - 2.0 * ms.at(n - 1) * ms.at(n - 1)) / (1.0 - 2.0 * an * an)
+    let sqrt-phi = calc.sqrt(phi)
+    for i in range(1, n - 1) {
+      coefs.at(i) = ms.at(i) / sqrt-phi
+    }
+  }
+
+  let num = 0.0
+  for i in range(0, n) {
+    num += coefs.at(i) * xs.at(i)
+  }
+  let w = calc.min(1.0, (num * num) / ss)
+  let omw = calc.max(1e-15, 1.0 - w)
+
+  let z = if n <= 11 {
+    let gamma = 0.459 * nf - 2.273
+    let mu = -0.0006714 * nf * nf * nf + 0.025054 * nf * nf - 0.39978 * nf + 0.5440
+    let sig = calc.exp(-0.0020322 * nf * nf * nf + 0.062767 * nf * nf - 0.77857 * nf + 1.3822)
+    (-calc.ln(gamma - calc.ln(omw)) - mu) / sig
+  } else {
+    let lnn = calc.ln(nf)
+    let mu = 0.0038915 * lnn * lnn * lnn - 0.083751 * lnn * lnn - 0.31082 * lnn - 1.5861
+    let sig = calc.exp(0.0030302 * lnn * lnn - 0.082676 * lnn - 0.4803)
+    (calc.ln(omw) - mu) / sig
+  }
+
+  let p-valor = 1.0 - normal-cdf(z)
+  (
+    w: w,
+    p-valor: p-valor,
+    rechaza: p-valor <= alfa,
+    alpha: alfa,
+    n: n,
+  )
+}
+
 // -----------------------------------------------------------------------------
 // 3. TARJETA RESUMEN VISUAL DEL AJUSTE
 // -----------------------------------------------------------------------------

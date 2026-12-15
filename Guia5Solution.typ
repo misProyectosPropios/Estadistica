@@ -52,7 +52,7 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    Tenemos la media muestral y no tenemos la varianza. Queremos ver el desvio estandar, por lo que usamos la de chi cuadrado
   ],
 )
 
@@ -138,7 +138,28 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+
+    N personas.
+
+    Personas: antes y despues
+
+    H_0 su termperatua no disminiuyo,
+    H1: tempreatura  disminiuyo
+
+    Tests a N personas, independientesentre sí
+
+    $text("binomial") (N, alpha)$
+
+    $P(x >= 1) = 1 - P(x < 1)$
+
+
+    Para el B:
+
+    Agarramos los valores y los corremos, no hay mucho más
+
+    para el c: agarramos la probabilidad, y la vemos,
+
+
   ],
 )
 
@@ -156,7 +177,11 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    a) El test que usaria sería: test de student. H0 = tiempo de insercion >= 50. H1 = tiempo de insercion es menor.
+
+    b) Deberiamos de suponer que las llamadas fueron independientes.
+
+    Para las tasas, deberiamos de comaprar:
   ],
 )
 

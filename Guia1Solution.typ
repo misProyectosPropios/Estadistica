@@ -134,7 +134,39 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    Consideramos un dado equilibrado, con espacio muestral equiprobable $S = {1, 2, 3, 4, 5, 6}$.
+
+    #incisos(numbering: "a)")[
+      + Definimos los eventos:
+        $
+          A = {1, 2, 3, 4}, quad B = {2, 4, 6}, quad A inter B = {2, 4}.
+        $
+        Sus probabilidades son:
+        $
+          P(A) = 4 / 6 = 2 / 3, quad P(B) = 3 / 6 = 1 / 2, quad P(A inter B) = 2 / 6 = 1 / 3.
+        $
+        Por definición, $A$ y $B$ son independientes si y solo si $P(A inter B) = P(A) P(B)$. Verificamos:
+        $
+          P(A) P(B) = 2 / 3 dot 1 / 2 = 1 / 3 = P(A inter B).
+        $
+        (De forma equivalente, como $P(B) > 0$, se cumple $P(A given B) = frac(P(A inter B), P(B)) = frac(2/6, 3/6) = 2 / 3 = P(A)$.)
+
+        *Conclusión:* *sí, $A$ y $B$ son independientes.*
+
+        *¿Cómo pueden ser independientes si provienen del mismo lanzamiento?* La independencia estadística no requiere experimentos físicos separados, sino que la ocurrencia de un evento no aporte información sobre la probabilidad del otro. En todo el dado, $4$ de los $6$ resultados ($2/3$) son menores que $5$; si nos restringimos a los números pares ($B = {2, 4, 6}$), exactamente $2$ de los $3$ resultados ($2/3$) también son menores que $5$. Como la proporción no cambia, saber que salió par no modifica la probabilidad de obtener un número menor que $5$.
+
+      + *Sí, cambia la respuesta: dejan de ser independientes.*
+
+        Sea ahora $A' = {1, 2, 3, 4, 5}$. Al agregar el resultado $5$ (que es impar), aumenta $P(A')$ pero la intersección con $B$ no cambia:
+        $
+          P(A') = 5 / 6, quad A' inter B = {2, 4} imp P(A' inter B) = 2 / 6 = 1 / 3.
+        $
+        Verificando la definición de independencia:
+        $
+          P(A') P(B) = 5 / 6 dot 1 / 2 = 5 / 12 != 4 / 12 = 1 / 3 = P(A' inter B).
+        $
+        (Equivalentemente, $P(A' given B) = 2 / 3 != 5 / 6 = P(A')$.) Por lo tanto, $A'$ y $B$ *no son independientes*: saber que el resultado es par reduce la probabilidad de que sea menor que $6$ (de $5/6$ a $2/3$).
+    ]
   ],
 )
 
@@ -158,7 +190,37 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    Consideramos el espacio muestral de tuplas ordenadas (de mayor a menor):
+    $
+      S = {0, 1}^3 = {(x_1, x_2, x_3) : x_i in {0, 1}},
+    $
+    donde $x_i = 1$ indica que el $i$-ésimo hijo tiene ojos azules (probabilidad $1/4$) y $x_i = 0$ que no los tiene (probabilidad $3/4$). Como los hijos son independientes, cada tupla con $k$ unos y $3 - k$ ceros tiene probabilidad $(1/4)^k (3/4)^(3-k)$.
+
+    #incisos(numbering: "a)")[
+      + Definimos los eventos:
+        - $B$: «al menos uno de los tres hijos tiene ojos azules» ($S without {(0, 0, 0)}$).
+        - $C$: «al menos dos de los tres hijos tienen ojos azules» (${(1, 1, 0), (1, 0, 1), (0, 1, 1), (1, 1, 1)}$).
+
+        Notamos que $C subset.eq B$ (si al menos dos tienen ojos azules, necesariamente al menos uno los tiene), por lo que $C inter B = C$. Así:
+        $
+          P(C given B) = frac(P(C inter B), P(B)) = frac(P(C), P(B)).
+        $
+        Calculamos cada probabilidad:
+        - Para $B$, usando el complemento $B^c = {(0, 0, 0)}$ («ninguno tiene ojos azules»):
+          $
+            P(B) = 1 - P(B^c) = 1 - (frac(3, 4))^3 = 1 - frac(27, 64) = frac(37, 64).
+          $
+        - Para $C$, sumando las 3 tuplas con exactamente dos hijos de ojos azules y la tupla con los tres:
+          $
+            P(C) = 3 dot (frac(1, 4))^2 (frac(3, 4)) + (frac(1, 4))^3 = frac(9, 64) + frac(1, 64) = frac(10, 64).
+          $
+        Finalmente:
+        $
+          P(C given B) = frac(10 / 64, 37 / 64) = frac(10, 37) approx 0.2703.
+        $
+
+      + // Completar inciso b) aquí
+    ]
   ],
 )
 
@@ -263,7 +325,27 @@
     El $30\%$ de los usuarios de PC usan Mac, el $50\%$ usan Windows y el $20\%$ usan Linux. Suponga que el $65\%$ de los usuarios de Mac, el $82\%$ de los de Windows y el $5\%$ de los de Linux contrajeron un virus. Se elige una persona al azar y se sabe que su sistema fue infectado. ¿Cuál es la probabilidad de que use Windows?
   ],
   [
-    // Escribir la solución aquí
+    Definimos los eventos:
+    - $W$: «el usuario usa Windows», con $P(W) = 0.50$ y $P(I given W) = 0.82$.
+    - $M$: «el usuario usa Mac», con $P(M) = 0.30$ y $P(I given M) = 0.65$.
+    - $L$: «el usuario usa Linux», con $P(L) = 0.20$ y $P(I given L) = 0.05$.
+    - $I$: «el sistema del usuario fue infectado».
+
+    Como ${W, M, L}$ forman una partición del espacio muestral, por el teorema de probabilidad total:
+    $
+      P(I) & = P(I given W) P(W) + P(I given M) P(M) + P(I given L) P(L) \
+           & = 0.82 dot 0.50 + 0.65 dot 0.30 + 0.05 dot 0.20 \
+           & = 0.41 + 0.195 + 0.01 = 0.615.
+    $
+
+    Aplicando el teorema de Bayes para hallar $P(W given I)$:
+    $
+      P(W given I) = frac(P(I given W) P(W), P(I)) = frac(0.41, 0.615) = frac(410, 615) = frac(2, 3) approx 0.6667.
+    $
+
+    #respuesta[
+      La probabilidad de que el usuario infectado use Windows es $2 / 3 approx 0.6667$ ($66.67%$).
+    ]
   ],
 )
 
@@ -329,7 +411,41 @@
     ]
   ],
   [
-    // Escribir la solución aquí
+    #incisos(numbering: "a)")[
+      + *Expresiones de probabilidad de los datos:*
+        $
+          P(D) = 0.19, quad P(L) = 0.23, quad P(L inter D) = 0.17.
+        $
+
+      + *Probabilidad de que un país sea grande o desarrollado:*
+        $
+          P(L union D) = P(L) + P(D) - P(L inter D) = 0.23 + 0.19 - 0.17 = 0.25.
+        $
+
+      + *Probabilidad de que un país grande sea desarrollado:*
+        $
+          P(D given L) = frac(P(D inter L), P(L)) = frac(0.17, 0.23) = frac(17, 23) approx 0.7391 quad (73.91%).
+        $
+        Comparación: es mucho mayor que la probabilidad de que cualquier país sea desarrollado ($P(D) = 0.19$, o $19%$).
+
+      + *Probabilidad de que un país desarrollado sea grande:*
+        $
+          P(L given D) = frac(P(D inter L), P(D)) = frac(0.17, 0.19) = frac(17, 19) approx 0.8947 quad (89.47%).
+        $
+        Comparación: es mucho mayor que la probabilidad de que cualquier país sea grande ($P(L) = 0.23$, o $23%$).
+
+      + *Probabilidad de que un país no sea clasificado como desarrollado:*
+        $
+          P(D^c) = 1 - P(D) = 1 - 0.19 = 0.81 quad (81%).
+        $
+
+      + *Eventos disjuntos:* que $D$ y $L$ sean disjuntos significaría que no existen países que sean a la vez grandes y desarrollados ($P(D inter L) = 0$). *No son disjuntos*, ya que $P(D inter L) = 0.17 != 0$.
+
+      + *Eventos independientes:* que $D$ y $L$ sean independientes significaría que el tamaño de un país no influye en la probabilidad de que sea desarrollado ($P(D given L) = P(D)$, o equivalentemente $P(D inter L) = P(D) P(L)$). *No son independientes*, ya que:
+        $
+          P(D) P(L) = 0.19 dot 0.23 = 0.0437 != 0.17 = P(D inter L).
+        $
+    ]
   ],
 )
 
