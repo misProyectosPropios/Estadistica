@@ -21,7 +21,7 @@ jobs:
       - name: Install Typst
         uses: typst-community/setup-typst@v5
 
-      - name: Compile Guia*Solution.typ files
+      - name: Compile Typst files
         run: |
           mkdir -p Solutions
           shopt -s nullglob
@@ -36,8 +36,15 @@ jobs:
             fi
           done
 
+          folder="Clases"
+          if [ -f "${folder}/main.typ" ]; then
+            matched=1
+            echo "Compiling ${folder}/main.typ -> Solutions/${folder}.pdf"
+            typst compile --root . "${folder}/main.typ" "Solutions/${folder}.pdf"
+          fi
+
           if [ "$matched" -eq 0 ]; then
-            echo "No Guia*Solution.typ files found."
+            echo "No Typst files found to compile."
             exit 1
           fi
 
