@@ -1,4 +1,4 @@
-#import "../Clases/template.typ": *
+#import "template.typ": *
 
 #show: apuntes-doc.with(
   titulo: "Apuntes de Clases",

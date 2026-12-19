@@ -3,7 +3,7 @@
 // Reutiliza la paleta y operadores matemáticos de ../../Guia/template.typ
 // =============================================================================
 
-#import "../../Guia/template.typ": *
+#import "../template.typ": *
 
 // Colores adicionales para los bloques de clase
 #let color-pizarron = rgb("#7c2d12")
@@ -48,8 +48,7 @@
         grid(
           columns: (1fr, auto),
           align: (left + horizon, right + horizon),
-          materia,
-          titulo,
+          materia, titulo,
         )
         v(-0.45em)
         line(length: 100%, stroke: 0.4pt + luma(195))
@@ -243,8 +242,7 @@
         columns: (1fr, auto),
         align: (left + bottom, right + bottom),
         column-gutter: 8pt,
-        text(size: 10.3pt, weight: "bold", fill: color-primario)[#tipo: #titulo],
-        badge-origen(origen),
+        text(size: 10.3pt, weight: "bold", fill: color-primario)[#tipo: #titulo], badge-origen(origen),
       )
     ]
 
@@ -347,8 +345,7 @@
         columns: (1fr, auto),
         align: (left + bottom, right + bottom),
         column-gutter: 8pt,
-        text(size: 10pt, weight: "bold", fill: color-acento)[Definición: #titulo],
-        badge-origen(origen),
+        text(size: 10pt, weight: "bold", fill: color-acento)[Definición: #titulo], badge-origen(origen),
       )
     ]
     #cuerpo
@@ -388,8 +385,7 @@
         columns: (1fr, auto),
         align: (left + bottom, right + bottom),
         column-gutter: 8pt,
-        text(size: 9.8pt, weight: "bold", fill: color-ejemplo)[Ejemplo: #titulo],
-        badge-origen(origen),
+        text(size: 9.8pt, weight: "bold", fill: color-ejemplo)[Ejemplo: #titulo], badge-origen(origen),
       )
     ]
     #enunciado
@@ -432,8 +428,7 @@
         columns: (1fr, auto),
         align: (left + bottom, right + bottom),
         column-gutter: 8pt,
-        text(size: 9.8pt, weight: "bold", fill: color-solucion)[#titulo],
-        badge-origen(origen),
+        text(size: 9.8pt, weight: "bold", fill: color-solucion)[#titulo], badge-origen(origen),
       )
     ]
     #cuerpo
