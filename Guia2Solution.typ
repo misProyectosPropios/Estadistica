@@ -162,6 +162,12 @@
   ],
   [
     Es un modelo hipergeometrico, n=10, N=50, k=35
+
+    Usamos $frac(comb(35, 6) comb(15, 4), comb(50, 10))$
+
+    Denominador todos los casos, numerador: casos favorables (agarramos de las 35 en infracción, 6 y lo mismo para las que no están en infracción) y las multiplicacmos
+
+
   ],
 )
 
